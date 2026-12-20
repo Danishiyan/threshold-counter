@@ -46,3 +46,23 @@ Copy yolo11n.onnx into docs. Runtime files come from node_modules/onnxruntime-we
 ## Assistance and attribution
 
 OpenAI Codex generated substantial portions of the implementation, including the custom tracking and crossing logic, browser interface, tests and documentation, and assisted with test execution and analysis. Ultralytics supplied the trained detector. ONNX Runtime Web runs the exported model. The crossing state machine, gate editor, timeline and CSV are project-specific code.
+
+## Test evidence
+
+[Watch the captioned screen recording (2:02)](https://danishiyan.github.io/threshold-counter/demo.mp4) · [Demo footage by Pexels contributor, clip 5330875](https://www.pexels.com/video/people-walking-on-sidewalk-5330875/)
+
+Reference media stays private. The following are manual visual estimates checked against browser results, using the lower-body anchor and downward IN. Coordinates are source pixels in 1280 × 720. These are development examples with gates selected after inspection, not a blind accuracy benchmark.
+
+| Clip and interval | Gate A → B | Expected IN / OUT | Observed IN / OUT | Local runtime |
+| --- | --- | --- | --- | --- |
+| Pedestrian flow, bottlenecks · start through 10.6 s | (760,500) → (1279,500) | 0 / 4 | 0 / 4 | 20.9 s |
+| CCTV People Demo 2 · 38–53 s | (64,380) → (1216,380) | 3 / 3 | 3 / 3 | 28.8 s |
+| Same CCTV excerpt, centre line | (64,360) → (1216,360) | 3 / 3 | 3 / 2 | cached |
+
+Tests used H.264 excerpts re-encoded with FFmpeg libx264 CRF 16, Chrome on macOS ARM64, CPU WASM. Times include seeking and inference, with assets served on localhost. The first clip had 106 samples, the second 150. At the station the four confirmations were at 2.0, 3.2, 5.3 and 8.4 seconds. In the CCTV excerpt opposite directions were confirmed at 6.7 and 6.8 seconds. A pair walking together produced separate entries at 12.0 and 12.1 seconds.
+
+**Failure analysis.** On the centre line the third departing pedestrian's last visible anchor hovered near the boundary before the ID disappeared. The two-observation margin suppressed that exit. At y=380 the person cleared the band while still visible. In the crowded station, a full-width centre line produced 10 IN and 14 OUT across multiple paths, including unstable transitions as people obscured each other. The right-hand gate isolates the exit. A line placed at the horizon can miss all foreground traffic. In a separate 15-second shopping street excerpt the centre line produced zero events despite visible pedestrians below it.
+
+The tracker does not recognise individuals. Prolonged overlap may exchange IDs, brief crossings between samples may be missed, and camera motion or shot cuts can create false movement. Very short returns may be intentionally suppressed. The model recognises people on bicycles as well as pedestrians. Use a stationary camera, inspect the log, and treat totals as estimates.
+
+**Verification.** The Node suite covers finite endpoints, reversal, jitter, diagonal gates, lost tracks, weak detections and simultaneous motion. The browser test checks empty input rejection, state reset, direction reversal, seeking to the final event and CSV download. The demo was captured using an automated Chrome walkthrough of the actual app on separate public footage. Codex also assisted with the recording and captions.
