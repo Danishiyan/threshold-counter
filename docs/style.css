@@ -1,0 +1,283 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f3f6f8;
+  color: #172c37;
+  font:
+    15px/1.45 system-ui,
+    sans-serif;
+}
+header {
+  background: white;
+  border-bottom: 1px solid #dbe3e7;
+}
+header div,
+main {
+  max-width: 1230px;
+  margin: auto;
+  padding: 0 4%;
+}
+header div,
+.title,
+.row,
+.transport,
+label,
+footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+header div {
+  height: 72px;
+  gap: 18px;
+}
+strong {
+  font-size: 21px;
+  letter-spacing: -0.7px;
+}
+i {
+  background: #08685e;
+  color: #fff;
+  padding: 3px 9px;
+  border-radius: 9px;
+  font-style: normal;
+}
+span {
+  border-left: 1px solid #ddd;
+  padding-left: 18px;
+  color: #526776;
+}
+small {
+  margin-left: auto;
+  color: #087363;
+  font-weight: 600;
+}
+h1 {
+  letter-spacing: -1px;
+  font-size: 28px;
+  margin: 24px 0;
+}
+h2 {
+  margin: 0;
+  font-size: 17px;
+  letter-spacing: -0.35px;
+}
+p,
+#total,
+#log,
+footer {
+  color: #526776;
+  font-size: 14px;
+}
+button,
+select,
+input {
+  font: inherit;
+  color: inherit;
+  accent-color: #08786a;
+}
+button,
+select,
+.coords input {
+  background: white;
+  border: 1px solid #ced9de;
+  padding: 9px 12px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+}
+button:hover:enabled {
+  filter: brightness(0.94);
+}
+button:disabled,
+fieldset:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+#open,
+#run {
+  background: #07685c;
+  color: white;
+  border: none;
+  padding: 12px 18px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 338px;
+  gap: 22px;
+}
+.panel,
+.transport {
+  background: white;
+  border: 1px solid #dce5e8;
+  padding: 20px;
+  border-radius: 14px;
+  margin-bottom: 18px;
+}
+#stage {
+  background: #102631 radial-gradient(#324753 1px, transparent 1px) 0 0/20px
+    20px;
+  border-radius: 14px 14px 0 0;
+  display: grid;
+  place-items: center;
+  min-height: 280px;
+  overflow: hidden;
+}
+#empty {
+  text-align: center;
+  color: #73e0c7;
+  padding: 92px 0;
+}
+#empty h2 {
+  font-size: 22px;
+  color: white;
+}
+#empty p {
+  color: #bfd3dc;
+  margin: 8px 0 22px;
+}
+#view {
+  position: relative;
+  line-height: 0;
+  max-width: 100%;
+}
+video {
+  width: 100%;
+  max-height: 62vh;
+  display: block;
+}
+canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: crosshair;
+}
+.transport {
+  border-radius: 0 0 14px 14px;
+  padding: 12px;
+}
+#seek {
+  flex: 1;
+  min-width: 30px;
+}
+output,
+b,
+#log,
+.coords {
+  font-variant-numeric: tabular-nums;
+}
+output,
+footer {
+  font-size: 12px;
+}
+.counts,
+.coords {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 16px 0;
+}
+.counts div {
+  padding: 12px 16px;
+  background: #e3f6ef;
+  border-radius: 10px;
+  font-weight: bold;
+  color: #036653;
+}
+.counts div + div {
+  background: #edf0ff;
+  color: #404ca8;
+}
+b {
+  display: block;
+  font-size: 36px;
+  line-height: 1.16;
+}
+fieldset {
+  padding: 0;
+  border: 0;
+  margin: 0;
+  min-width: 0;
+}
+fieldset button {
+  padding: 9px;
+  flex: auto;
+}
+.coords input {
+  width: 72%;
+  padding: 6px;
+}
+label {
+  font-size: 14px;
+}
+#run,
+progress {
+  width: 100%;
+  margin-top: 16px;
+}
+#status {
+  margin: 12px 0 0;
+}
+#log {
+  max-height: 224px;
+  overflow: auto;
+  margin-top: 10px;
+}
+#log button {
+  border: 0;
+  border-radius: 0;
+  border-top: 1px solid #edf0f2;
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+}
+#log button.active {
+  background: #e3f6ef;
+}
+#error:not(:empty) {
+  background: #ffe3d6;
+  color: #802712;
+  padding: 14px;
+  margin-bottom: 14px;
+}
+footer {
+  padding: 6px 0 32px;
+  flex-wrap: wrap;
+}
+a {
+  color: #08685e;
+}
+@media (max-width: 850px) {
+  .grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  span {
+    display: none;
+  }
+  h1 {
+    font-size: 21px;
+  }
+  #open {
+    padding: 10px;
+  }
+  #empty {
+    padding: 45px 0;
+  }
+  small {
+    font-size: 11px;
+  }
+  .panel {
+    padding: 14px;
+  }
+  strong {
+    font-size: 17px;
+  }
+}

@@ -1,0 +1,13 @@
+*
+!/.gitignore
+!/docs/
+!/docs/*
+!/tests/
+!/tests/*.mjs
+!/README.md
+!/LICENSE
+!/package*.json
+*.mp4
+*.pdf
+*.webm
+.DS_Store

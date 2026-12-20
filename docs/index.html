@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'wasm-unsafe-eval'; media-src blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'"
+  />
+  <title>Threshold · People counter</title>
+  <link rel="icon" href="icon.svg" />
+  <link rel="stylesheet" href="style.css" />
+  <header>
+    <div>
+      <strong><i>⇄</i> Threshold</strong><span>People counter</span
+      ><small>● &nbsp; On-device processing</small>
+    </div>
+  </header>
+  <main>
+    <section class="title">
+      <h1>Crossing analysis</h1>
+      <button id="open">＋ Choose MP4</button
+      ><input type="file" id="file" accept=".mp4,video/mp4" hidden />
+    </section>
+    <div id="error" role="alert"></div>
+    <div class="grid">
+      <section>
+        <div id="stage">
+          <div id="empty">
+            <svg
+              viewBox="0 0 100 70"
+              width="100"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+            >
+              <path d="M8 22V8h16m52 0h16v14M8 48v14h16m52 0h16V48M15 35h70" />
+              <path stroke="#fff" d="M50 52V18m-9 9 9-9 9 9" />
+            </svg>
+            <h2>Drop a video here</h2>
+            <p>MP4 · up to 60 seconds · 50 MB</p>
+            <button id="browse">Browse files</button>
+          </div>
+          <div id="view" hidden>
+            <video muted playsinline preload="auto"></video
+            ><canvas
+              aria-label="Drag the two handles to position the counting line"
+            ></canvas>
+          </div>
+        </div>
+        <div class="transport">
+          <button id="play" disabled>Play</button
+          ><input
+            id="seek"
+            aria-label="Video position"
+            type="range"
+            min="0"
+            max="1"
+            value="0"
+            step=".001"
+            disabled
+          /><output id="clock">0.00 / 0.00 s</output>
+        </div>
+        <section class="panel">
+          <div class="row">
+            <h2>Crossing log</h2>
+            <button id="csv" disabled>Export CSV ↓</button>
+          </div>
+          <div id="log"></div>
+        </section>
+      </section>
+      <aside>
+        <section class="panel">
+          <h2>At playhead</h2>
+          <div class="counts">
+            <div>IN<b id="inside">0</b></div>
+            <div>OUT<b id="outside">0</b></div>
+          </div>
+          <div id="total">Final totals appear after analysis.</div>
+        </section>
+        <section class="panel">
+          <h2>Counting line</h2>
+          <p>
+            Place the line where people are clearly visible. Drag either end.
+            The arrow points IN.
+          </p>
+          <fieldset disabled id="controls">
+            <div class="row">
+              <button id="horizontal">Horizontal</button
+              ><button id="vertical">Vertical</button
+              ><button id="flip">Flip IN</button>
+            </div>
+            <div class="coords"></div>
+            <label
+              >Track point
+              <select id="anchor">
+                <option value=".85">Lower body</option>
+                <option value=".5">Centre</option>
+                <option value=".98">Feet</option>
+              </select></label
+            >
+          </fieldset>
+          <button id="run" disabled>Analyse video</button>
+          <progress hidden max="1" value="0"></progress>
+          <p role="status" id="status">Choose a clip to start.</p>
+        </section>
+      </aside>
+    </div>
+    <footer>
+      YOLO11n · ONNX Runtime Web · CPU &nbsp; / &nbsp; Video stays in this tab.
+      &nbsp;
+      <a href="https://github.com/Danishiyan/threshold-counter"
+        >Source &amp; method ↗</a
+      >
+    </footer>
+  </main>
+  <script type="module" src="app.mjs"></script>
+</html>

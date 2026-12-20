@@ -1,0 +1,6 @@
+Threshold is distributed under AGPL-3.0-only. See LICENSE at the repository root.
+YOLO11n COCO weights, exported to ONNX using Ultralytics 8.3.228
+https://github.com/ultralytics/assets/releases/download/v8.3.0/yolo11n.pt
+https://github.com/ultralytics/ultralytics/tree/v8.3.228
+ONNX Runtime Web 1.22.0, Microsoft Corporation, MIT (ONNX-LICENSE.txt)
+https://github.com/microsoft/onnxruntime/tree/v1.22.0
